@@ -18,11 +18,11 @@ export default function Skills() {
             {skills.map((s) => (
               <div key={s.name} className="glass-card rounded-3xl p-6 sm:p-7 h-full">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-heading text-2xl font-bold text-white">{s.name}</h3>
-                  <span className="px-2.5 py-1 rounded-lg text-[11px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/25">{s.level}</span>
+                  <h3 className="font-heading text-2xl font-bold text-stone-900">{s.name}</h3>
+                  <span className="px-2.5 py-1 rounded-lg text-[11px] font-mono text-emerald-700 bg-emerald-500/10 border border-emerald-500/25">{s.level}</span>
                 </div>
                 <div
-                  className="skill-bar mt-6 h-2.5 rounded-full bg-white/5 overflow-hidden"
+                  className="skill-bar mt-6 h-2.5 rounded-full bg-stone-200 overflow-hidden"
                   role="progressbar"
                   aria-label={`${s.name} proficiency`}
                   aria-valuemin={0}
@@ -33,9 +33,9 @@ export default function Skills() {
                 </div>
                 <div className="mt-2 flex justify-between text-xs font-mono text-stone-500">
                   <span>Proficiency</span>
-                  <strong className="text-ember-300">{s.value}%</strong>
+                  <strong className="text-ember-600">{s.value}%</strong>
                 </div>
-                <p className="mt-5 text-sm text-stone-400 leading-relaxed">{s.note}</p>
+                <p className="mt-5 text-sm text-stone-600 leading-relaxed">{s.note}</p>
               </div>
             ))}
           </div>
@@ -44,15 +44,15 @@ export default function Skills() {
             {learning.map((l) => (
               <article key={l.title} className="glass-card rounded-3xl p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <span className="p-2.5 rounded-xl bg-ember-500/10 border border-ember-500/25 text-ember-400">
+                  <span className="p-2.5 rounded-xl bg-ember-500/10 border border-ember-500/25 text-ember-500">
                     <Icon name={l.icon} />
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-amber-300">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-amber-600">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse" /> Currently learning
                   </span>
                 </div>
-                <h3 className="font-heading text-xl font-bold text-white">{l.title}</h3>
-                <p className="mt-2 text-sm text-stone-400 leading-relaxed">{l.desc}</p>
+                <h3 className="font-heading text-xl font-bold text-stone-900">{l.title}</h3>
+                <p className="mt-2 text-sm text-stone-600 leading-relaxed">{l.desc}</p>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {l.tags.map((t) => <Tag key={t}>{t}</Tag>)}
                 </ul>

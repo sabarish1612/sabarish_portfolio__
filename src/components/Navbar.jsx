@@ -55,7 +55,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 px-4 sm:px-8 py-3.5 transition-all duration-300 ${
-        scrolled ? 'bg-ink-base/80 backdrop-blur-xl border-b border-ember-500/20 shadow-lg shadow-black/40' : 'bg-transparent'
+        scrolled ? 'bg-white/85 backdrop-blur-xl border-b border-ember-500/20 shadow-lg shadow-stone-900/5' : 'bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
@@ -64,11 +64,11 @@ export default function Navbar() {
             <img src="./assets/profile.jpg" alt="" width="36" height="36" className="w-full h-full object-cover object-top rounded-[10px]" />
           </span>
           <span className="flex flex-col leading-tight">
-            <span className="font-heading font-bold tracking-wider text-base sm:text-lg text-white flex items-center gap-1.5">
+            <span className="font-heading font-bold tracking-wider text-base sm:text-lg text-stone-900 flex items-center gap-1.5">
               {personalInfo.name.toUpperCase()}
               <span className="w-1.5 h-1.5 rounded-full bg-ember-400 animate-pulse" />
             </span>
-            <span className="text-[10px] text-ember-400/80 font-mono tracking-widest uppercase">Python • AI &amp; ML</span>
+            <span className="text-[10px] text-ember-600 font-mono tracking-widest uppercase">Python • AI &amp; ML</span>
           </span>
         </a>
 
@@ -81,7 +81,7 @@ export default function Navbar() {
                 href={`#${l.id}`}
                 aria-current={isActive ? 'location' : undefined}
                 className={`relative px-3.5 py-1.5 text-xs font-mono rounded-full transition-colors ${
-                  isActive ? 'text-ember-300 bg-ember-500/10 font-semibold' : 'text-stone-300 hover:text-white hover:bg-white/5'
+                  isActive ? 'text-ember-600 bg-ember-500/10 font-semibold' : 'text-stone-700 hover:text-stone-900 hover:bg-ember-500/5'
                 }`}
               >
                 {l.name.toUpperCase()}
@@ -96,13 +96,13 @@ export default function Navbar() {
             href={personalInfo.contact.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono text-stone-300 hover:text-white glass-panel hover:border-ember-500/40 rounded-full transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono text-stone-700 hover:text-stone-900 glass-panel hover:border-ember-500/40 rounded-full transition-colors"
           >
-            <FileText className="w-3.5 h-3.5 text-ember-400" /> Resume
+            <FileText className="w-3.5 h-3.5 text-ember-500" /> Resume
           </a>
           <a
             href="#contact"
-            className="group inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-semibold text-black rounded-full bg-gradient-to-r from-ember-500 to-amber-400 hover:shadow-ember transition-shadow"
+            className="group inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-semibold text-white rounded-full bg-gradient-to-r from-ember-500 to-ember-600 hover:shadow-ember transition-shadow"
           >
             LET'S TALK
             <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -114,21 +114,21 @@ export default function Navbar() {
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          className="lg:hidden p-2 rounded-xl glass-panel text-stone-300 hover:text-white"
+          className="lg:hidden p-2 rounded-xl glass-panel text-stone-700 hover:text-stone-900"
         >
           {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label="Mobile" className="lg:hidden mt-3 p-4 rounded-2xl bg-[#140d08]/95 backdrop-blur-2xl border border-ember-500/30 shadow-2xl flex flex-col gap-1">
+        <nav id="mobile-menu" aria-label="Mobile" className="lg:hidden mt-3 p-4 rounded-2xl bg-white/95 backdrop-blur-2xl border border-ember-500/30 shadow-2xl flex flex-col gap-1">
           {LINKS.map((l) => (
             <a
               key={l.id}
               href={`#${l.id}`}
               onClick={() => setOpen(false)}
               className={`px-4 py-2.5 text-xs font-mono rounded-xl flex justify-between transition-colors ${
-                active === l.id ? 'text-ember-300 bg-ember-500/10' : 'text-stone-300 hover:text-ember-300 hover:bg-ember-500/10'
+                active === l.id ? 'text-ember-600 bg-ember-500/10' : 'text-stone-700 hover:text-ember-600 hover:bg-ember-500/10'
               }`}
             >
               <span>{l.name.toUpperCase()}</span>
@@ -139,7 +139,7 @@ export default function Navbar() {
             href={personalInfo.contact.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 flex items-center justify-center gap-2 py-2.5 text-xs font-mono font-semibold text-black rounded-xl bg-gradient-to-r from-ember-500 to-amber-400"
+            className="mt-2 flex items-center justify-center gap-2 py-2.5 text-xs font-mono font-semibold text-white rounded-xl bg-gradient-to-r from-ember-500 to-ember-600"
           >
             <FileText className="w-4 h-4" /> VIEW RESUME
           </a>

@@ -45,14 +45,14 @@ export default function HeroCanvas() {
           const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
           const d = Math.hypot(dx, dy);
           if (d < maxD) {
-            ctx.strokeStyle = `rgba(255, 138, 61, ${(1 - d / maxD) * 0.22 * pts[i].z})`;
+            ctx.strokeStyle = `rgba(255, 107, 0, ${(1 - d / maxD) * 0.28 * pts[i].z})`;
             ctx.lineWidth = 1;
             ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
           }
         }
       }
       pts.forEach((p) => {
-        ctx.fillStyle = `rgba(255, 178, 122, ${0.35 + p.z * 0.5})`;
+        ctx.fillStyle = `rgba(255, 107, 0, ${0.3 + p.z * 0.45})`;
         ctx.beginPath(); ctx.arc(p.x, p.y, 1 + p.z * 1.8, 0, Math.PI * 2); ctx.fill();
       });
     };

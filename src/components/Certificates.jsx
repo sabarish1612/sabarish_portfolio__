@@ -26,22 +26,22 @@ export default function Certificates() {
               <button
                 onClick={() => open(c)}
                 aria-label={`Open certificate: ${c.title}`}
-                className="shrink-0 w-24 h-20 sm:w-28 sm:h-24 rounded-xl overflow-hidden border border-white/10 hover:border-ember-500/50 transition-colors"
+                className="shrink-0 w-24 h-20 sm:w-28 sm:h-24 rounded-xl overflow-hidden border border-stone-200 hover:border-ember-500/50 transition-colors"
               >
                 <img src={c.image} alt="" loading="lazy" className="w-full h-full object-cover" />
               </button>
               <div className="min-w-0 flex-1">
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-ember-300">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-ember-600">
                   <Award className="w-3.5 h-3.5" /> Certificate
                 </span>
-                <h3 className="mt-1 font-heading font-bold text-white leading-snug">{c.title}</h3>
-                <p className="mt-1 text-xs text-stone-400">
+                <h3 className="mt-1 font-heading font-bold text-stone-900 leading-snug">{c.title}</h3>
+                <p className="mt-1 text-xs text-stone-600">
                   {c.org}{c.date && ` · ${c.date}`}
                 </p>
                 <button
                   onClick={() => open(c)}
                   aria-haspopup="dialog"
-                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-ember-400 hover:text-ember-300"
+                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-ember-500 hover:text-ember-600"
                 >
                   <Eye className="w-3.5 h-3.5" /> VIEW CERTIFICATE
                 </button>
@@ -55,29 +55,29 @@ export default function Certificates() {
         ref={dialogRef}
         aria-label={current ? `${current.title} certificate` : 'Certificate'}
         onClick={(e) => e.target === dialogRef.current && close()}
-        className="w-[min(960px,calc(100vw-24px))] max-h-[92vh] rounded-3xl p-0 bg-[#140d08] text-stone-100 border border-ember-500/30 shadow-2xl"
+        className="w-[min(960px,calc(100vw-24px))] max-h-[92vh] rounded-3xl p-0 bg-white text-stone-900 border border-ember-500/30 shadow-2xl"
       >
         {current && (
           <div className="p-4 sm:p-6">
             <div className="flex items-center justify-between gap-3 mb-4">
-              <p className="text-sm text-stone-300 min-w-0 truncate">
-                <strong className="text-white">{current.title}</strong> — {current.org}
+              <p className="text-sm text-stone-700 min-w-0 truncate">
+                <strong className="text-stone-900">{current.title}</strong> — {current.org}
               </p>
               <div className="flex gap-2 shrink-0">
                 <button
                   onClick={() => setZoom((z) => !z)}
                   aria-pressed={zoom}
-                  className="p-2 rounded-xl glass-panel text-stone-300 hover:text-white"
+                  className="p-2 rounded-xl glass-panel text-stone-700 hover:text-stone-900"
                   aria-label={zoom ? 'Zoom out' : 'Zoom in'}
                 >
                   {zoom ? <ZoomOut className="w-4 h-4" /> : <ZoomIn className="w-4 h-4" />}
                 </button>
-                <button onClick={close} aria-label="Close certificate" className="p-2 rounded-xl glass-panel text-stone-300 hover:text-white">
+                <button onClick={close} aria-label="Close certificate" className="p-2 rounded-xl glass-panel text-stone-700 hover:text-stone-900">
                   <X className="w-4 h-4" />
                 </button>
               </div>
             </div>
-            <div className="max-h-[75vh] overflow-auto rounded-2xl bg-black">
+            <div className="max-h-[75vh] overflow-auto rounded-2xl bg-stone-100">
               <img
                 src={current.image}
                 alt={current.alt}
