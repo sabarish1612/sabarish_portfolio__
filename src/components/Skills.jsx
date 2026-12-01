@@ -16,7 +16,7 @@ export default function Skills() {
         <div className="grid lg:grid-cols-12 gap-6">
           <div className="lg:col-span-4 flex flex-col gap-6">
             {skills.map((s) => (
-              <div key={s.name} className="glass-card rounded-3xl p-6 sm:p-7 h-full">
+              <div key={s.name} className="glass-card rounded-3xl p-6 sm:p-7 flex-1">
                 <div className="flex items-center justify-between">
                   <h3 className="font-heading text-2xl font-bold text-stone-900">{s.name}</h3>
                   <span className="px-2.5 py-1 rounded-lg text-[11px] font-mono text-emerald-700 bg-emerald-500/10 border border-emerald-500/25">{s.level}</span>

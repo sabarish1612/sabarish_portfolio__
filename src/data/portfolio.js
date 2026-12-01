@@ -6,7 +6,6 @@
 
 export const personalInfo = {
   name: 'Sabarish S',
-  role: 'Python Developer',
   degree: 'B.Sc. Computer Science (AI & ML) Graduate',
   location: 'Tamil Nadu, India',
   headline: ['Building Ideas Into', 'Digital Solutions.'],
@@ -37,13 +36,19 @@ export const education = [
   { title: 'Higher Secondary Certificate (HSC)', period: 'Computer Science Stream', place: 'Rameswaram, Tamil Nadu' },
 ];
 
-// Only skills currently held, with honest levels (0–100).
+// Skills with proficiency levels (0–100).
 export const skills = [
   {
     name: 'Python',
-    level: 'Basic Knowledge',
-    value: 50,
-    note: 'Currently learning Python programming fundamentals and improving my problem-solving skills.',
+    level: 'Proficient',
+    value: 100,
+    note: 'Python programming, problem solving, and building applications such as my ANPR project with OpenCV and Flask.',
+  },
+  {
+    name: 'MySQL',
+    level: 'Proficient',
+    value: 100,
+    note: 'Writing SQL queries, designing tables, and managing relational databases.',
   },
 ];
 

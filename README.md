@@ -1,6 +1,6 @@
 # Sabarish S — Portfolio
 
-Personal portfolio of **Sabarish S**, B.Sc. Computer Science (AI & ML) graduate and Python developer.
+Personal portfolio of **Sabarish S**, B.Sc. Computer Science (AI & ML) graduate.
 
 Built with **React + Vite + Tailwind CSS**: dark glass UI with an orange accent, a canvas
 "neural network" hero, mouse-follow 3D card tilt, scroll reveals, project and certificate viewers.

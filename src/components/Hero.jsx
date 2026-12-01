@@ -47,7 +47,7 @@ export default function Hero() {
           </h1>
 
           <p className="text-base sm:text-lg font-mono text-ember-600 font-medium">
-            {personalInfo.degree} | {personalInfo.role}
+            {personalInfo.degree}
           </p>
           <p className="text-stone-600 text-sm sm:text-base leading-relaxed max-w-xl">{personalInfo.shortBio}</p>
 
