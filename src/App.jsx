@@ -1,12 +1,10 @@
 import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Marquee from './components/Marquee';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Certificates from './components/Certificates';
-import Process from './components/Process';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { useCardTilt, useScrollReveal, useScrollProgress } from './hooks/useEffects3D';
@@ -19,8 +17,7 @@ export default function App() {
   return (
     <div className="relative min-h-screen overflow-x-hidden">
       <div ref={progressRef} className="scroll-progress" aria-hidden="true" />
-      <div className="fixed inset-0 -z-20 pointer-events-none ambient-bg" aria-hidden="true" />
-      <div className="fixed inset-0 -z-10 pointer-events-none grid-bg" aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0 h-[100vh] -z-10 pointer-events-none ambient-bg" aria-hidden="true" />
 
       <a
         href="#main"
@@ -31,12 +28,10 @@ export default function App() {
       <Navbar />
       <main id="main">
         <Hero />
-        <Marquee />
         <About />
         <Skills />
         <Projects />
         <Certificates />
-        <Process />
         <Contact />
       </main>
       <Footer />

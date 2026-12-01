@@ -8,7 +8,6 @@ const LINKS = [
   { name: 'Skills', id: 'skills' },
   { name: 'Projects', id: 'projects' },
   { name: 'Certificates', id: 'certificates' },
-  { name: 'Process', id: 'process' },
   { name: 'Contact', id: 'contact' },
 ];
 

@@ -29,7 +29,7 @@ export default function Contact() {
             {items.map(({ label, value, href, external, Icon }) => {
               const inner = (
                 <>
-                  <span className="p-2.5 rounded-xl bg-ember-500/10 border border-ember-500/25 text-ember-500 shrink-0">
+                  <span className="depth-pop p-2.5 rounded-xl bg-ember-500/10 border border-ember-500/25 text-ember-500 shrink-0">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </span>
                   <span className="min-w-0">

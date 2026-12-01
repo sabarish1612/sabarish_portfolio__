@@ -1,17 +1,41 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ArrowRight, FileText, Github, Linkedin, Mail } from 'lucide-react';
 import { personalInfo } from '../data/portfolio';
-import HeroCanvas from './HeroCanvas';
 
 const SOCIAL = 'p-2.5 rounded-xl glass-panel text-stone-700 hover:text-ember-600 hover:border-ember-500/40 transition-all hover:-translate-y-0.5';
 
+/** Scroll-linked 3D: the element rotates back and sinks as the hero scrolls out. */
+function useScrollTilt() {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let frame = 0;
+    const update = () => {
+      const el = ref.current;
+      if (!el) return;
+      const p = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
+      el.style.transform = `perspective(1200px) rotateX(${(p * 22).toFixed(2)}deg) rotateY(${(-p * 10).toFixed(2)}deg) translateY(${(p * 70).toFixed(1)}px) scale(${(1 - p * 0.1).toFixed(3)})`;    };
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+  return ref;
+}
+
 export default function Hero() {
   const { contact } = personalInfo;
+  const scrollTiltRef = useScrollTilt();
   let i = 0;
 
   return (
     <section id="home" className="relative min-h-[94vh] flex items-center pt-28 sm:pt-36 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
-      <HeroCanvas />
 
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
         {/* Text */}
@@ -83,8 +107,9 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Portrait */}
-        <div className="lg:col-span-5 flex justify-center">
+        {/* Portrait: tilts back in 3D as you scroll away from the hero */}
+        <div ref={scrollTiltRef} className="lg:col-span-5 flex justify-center will-change-transform">
+
           <div data-tilt data-tilt-max="16" className="relative w-full max-w-[310px] sm:max-w-[360px] p-3 rounded-[32px] bg-white border border-stone-200 shadow-2xl group">
             <div
               className="absolute -inset-1 rounded-[34px] blur-xl opacity-60 group-hover:opacity-90 transition-opacity bg-gradient-to-r from-ember-500/40 via-amber-400/20 to-rose-500/30 pointer-events-none"
@@ -95,21 +120,6 @@ export default function Hero() {
             <span className="depth-2 absolute bottom-2 left-2 w-3.5 h-3.5 border-b-2 border-l-2 border-amber-300 rounded-bl-lg z-30 pointer-events-none" />
             <span className="depth-2 absolute bottom-2 right-2 w-3.5 h-3.5 border-b-2 border-r-2 border-amber-300 rounded-br-lg z-30 pointer-events-none" />
 
-            <div className="depth-3 absolute -left-5 sm:-left-10 top-10 z-40 pointer-events-none" aria-hidden="true">
-              <div className="animate-float-slow px-3 py-1.5 rounded-xl bg-white border border-ember-400/40 shadow-ember text-[11px] font-mono font-semibold text-ember-600">
-                {'</>'} Python
-              </div>
-            </div>
-            <div className="depth-3 absolute -right-4 sm:-right-8 bottom-16 z-40 pointer-events-none" aria-hidden="true">
-              <div className="animate-float-slow px-3 py-1.5 rounded-xl bg-white border border-amber-300/40 text-[11px] font-mono font-semibold text-amber-700" style={{ animationDelay: '-3.5s' }}>
-                AI &amp; ML
-              </div>
-            </div>
-            <div className="depth-3 absolute -right-3 sm:-right-6 top-6 z-40 pointer-events-none" aria-hidden="true">
-              <div className="animate-float-slow px-3 py-1.5 rounded-xl bg-white border border-rose-400/40 text-[11px] font-mono font-semibold text-rose-600" style={{ animationDelay: '-1.8s' }}>
-                OpenCV
-              </div>
-            </div>
 
             <div className="depth-1 relative rounded-[24px] overflow-hidden bg-stone-100 aspect-[4/5]">
               <img

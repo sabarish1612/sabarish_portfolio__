@@ -17,21 +17,18 @@ body {
 ::selection { background: rgba(255, 107, 0, 0.25); color: #171717; }
 
 /* ---------- Backgrounds ---------- */
+/* One soft warm glow behind the hero only; the rest of the page is clean white */
 .ambient-bg {
   background:
-    radial-gradient(40% 35% at 15% 5%, rgba(255, 107, 0, 0.10), transparent 70%),
-    radial-gradient(35% 30% at 95% 35%, rgba(255, 107, 0, 0.06), transparent 70%),
-    radial-gradient(40% 35% at 0% 75%, rgba(255, 138, 61, 0.06), transparent 70%),
-    radial-gradient(45% 40% at 80% 100%, rgba(255, 107, 0, 0.07), transparent 70%);
+    radial-gradient(55% 60% at 85% 20%, rgba(255, 107, 0, 0.07), transparent 70%),
+    radial-gradient(45% 50% at 5% 0%, rgba(255, 138, 61, 0.05), transparent 70%),
+    linear-gradient(180deg, #fffaf5 0%, #ffffff 100%);
 }
 
-.grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(23, 23, 23, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(23, 23, 23, 0.045) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at 50% 40%, black 45%, transparent 95%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 45%, transparent 95%);
+/* Alternate sections sit on a very light warm grey band so the page has rhythm */
+main > section:nth-of-type(even) {
+  background: #fafaf9;
+  border-block: 1px solid #f1f0ee;
 }
 
 .scroll-progress {
@@ -49,10 +46,10 @@ body {
   box-shadow: 0 8px 28px -10px rgba(23, 23, 23, 0.12);
 }
 
+/* Solid white (no backdrop blur) so the card can keep real 3D depth for its children */
 .glass-card {
   background: #ffffff;
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  transform-style: preserve-3d;
   border: 1px solid #ececec;
   box-shadow: 0 6px 20px -8px rgba(23, 23, 23, 0.12);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -101,6 +98,73 @@ body {
 .depth-1 { transform: translateZ(30px); }
 .depth-2 { transform: translateZ(60px); }
 .depth-3 { transform: translateZ(90px); }
+
+/* Icons and badges float forward off the card while it tilts */
+.depth-pop {
+  transform: translateZ(0);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
+}
+.glass-card:hover .depth-pop,
+[data-tilt]:hover .depth-pop {
+  transform: translateZ(36px) scale(1.06);
+  box-shadow: 0 14px 22px -10px rgba(255, 107, 0, 0.45);
+}
+
+/* ---------- 3D tech cube (Skills) ---------- */
+.cube-scene {
+  --size: 150px;
+  --half: 75px;
+  width: var(--size);
+  height: var(--size);
+  margin: 10px auto 30px;
+  perspective: 800px;
+  position: relative;
+  flex-shrink: 0;
+}
+.cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: cube-spin 18s linear infinite;
+}
+.cube-scene:hover .cube { animation-play-state: paused; }
+.cube-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ffffff 0%, #fff3ea 100%);
+  border: 1.5px solid rgba(255, 107, 0, 0.45);
+  box-shadow: inset 0 0 24px rgba(255, 107, 0, 0.12);
+  backface-visibility: hidden;
+}
+.cube-shadow {
+  position: absolute;
+  left: 15%; right: 15%; bottom: -34px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 107, 0, 0.28), transparent 70%);
+  animation: cube-shadow 18s linear infinite;
+}
+@keyframes cube-spin {
+  0%   { transform: rotateX(-18deg) rotateY(0deg); }
+  25%  { transform: rotateX(-18deg) rotateY(-90deg); }
+  45%  { transform: rotateX(-18deg) rotateY(-180deg); }
+  60%  { transform: rotateX(-108deg) rotateY(-180deg); }
+  75%  { transform: rotateX(72deg) rotateY(-180deg); }
+  100% { transform: rotateX(-18deg) rotateY(-360deg); }
+}
+@keyframes cube-shadow {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  50% { transform: scaleX(0.8); opacity: 0.7; }
+}
+@media (min-width: 1024px) {
+  .cube-scene { --size: 170px; --half: 85px; margin: 0 40px 0 0; }
+}
 
 /* ---------- Text ---------- */
 .text-ember-gradient {

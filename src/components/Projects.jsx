@@ -1,13 +1,12 @@
-import React, { useRef, useState } from 'react';
-import { Github, Eye, X, CheckCircle2, ExternalLink } from 'lucide-react';
+import React from 'react';
+import { Github, ArrowUpRight, CheckCircle2, ExternalLink } from 'lucide-react';
 import { projects } from '../data/portfolio';
 import { SectionHeading, Tag, sectionClass, wrapClass } from './ui';
 
 /** Small animated diagram of the project's pipeline steps. */
 function Pipeline({ steps }) {
   return (
-    <div className="relative h-full min-h-[220px] flex items-center justify-center p-6 overflow-hidden">
-      <div className="absolute inset-0 grid-bg opacity-60" aria-hidden="true" />
+    <div className="relative h-full min-h-[220px] flex items-center justify-center p-6 overflow-hidden bg-gradient-to-br from-[#fff7f0] to-white border-b lg:border-b-0 lg:border-r border-stone-100">
       <div className="absolute inset-x-0 h-16 bg-gradient-to-b from-transparent via-ember-500/15 to-transparent animate-[scan_3.5s_ease-in-out_infinite]" aria-hidden="true" />
       <ol className="relative flex flex-col sm:flex-row items-center gap-3 sm:gap-2">
         {steps.map((s, i) => (
@@ -25,15 +24,6 @@ function Pipeline({ steps }) {
 }
 
 export default function Projects() {
-  const dialogRef = useRef(null);
-  const [current, setCurrent] = useState(null);
-
-  const open = (p) => {
-    setCurrent(p);
-    dialogRef.current?.showModal();
-  };
-  const close = () => dialogRef.current?.close();
-
   return (
     <section id="projects" className={sectionClass}>
       <style>{'@keyframes scan{0%,100%{transform:translateY(-120%)}50%{transform:translateY(220%)}}'}</style>
@@ -48,15 +38,27 @@ export default function Projects() {
                 <span className="text-[11px] font-mono uppercase tracking-widest text-ember-600">{p.category}</span>
                 <h3 className="mt-2 font-heading text-2xl sm:text-3xl font-bold text-stone-900">{p.title}</h3>
                 <p className="mt-3 text-stone-600 leading-relaxed">{p.description}</p>
+
+                <ul className="mt-5 grid sm:grid-cols-2 gap-x-4 gap-y-2">
+                  {p.features.map((f) => (
+                    <li key={f} className="flex gap-2 text-sm text-stone-700">
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-ember-500" aria-hidden="true" /> {f}
+                    </li>
+                  ))}
+                </ul>
+
                 <ul className="mt-5 flex flex-wrap gap-2">{p.tags.map((t) => <Tag key={t}>{t}</Tag>)}</ul>
+
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <button
-                    onClick={() => open(p)}
-                    aria-haspopup="dialog"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-ember-500 to-ember-600 text-white font-mono font-semibold text-xs hover:shadow-ember transition-shadow"
+                  <a
+                    href={p.projectUrl || p.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-ember-500 to-ember-600 text-white font-mono font-semibold text-xs hover:shadow-ember transition-shadow"
                   >
-                    <Eye className="w-4 h-4" /> VIEW PROJECT
-                  </button>
+                    VIEW PROJECT
+                    <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </a>
                   <a
                     href={p.github}
                     target="_blank"
@@ -76,41 +78,6 @@ export default function Projects() {
           ))}
         </div>
       </div>
-
-      <dialog
-        ref={dialogRef}
-        aria-labelledby="project-dialog-title"
-        onClick={(e) => e.target === dialogRef.current && close()}
-        className="w-[min(680px,calc(100vw-32px))] max-h-[88vh] rounded-3xl p-0 bg-white text-stone-900 border border-ember-500/30 shadow-2xl"
-      >
-        {current && (
-          <div className="p-6 sm:p-8 relative">
-            <button onClick={close} aria-label="Close project details" className="absolute top-4 right-4 p-2 rounded-xl glass-panel text-stone-700 hover:text-stone-900">
-              <X className="w-4 h-4" />
-            </button>
-            <span className="text-[11px] font-mono uppercase tracking-widest text-ember-600">{current.category}</span>
-            <h3 id="project-dialog-title" className="mt-2 pr-10 font-heading text-2xl sm:text-3xl font-bold text-stone-900">{current.title}</h3>
-            <p className="mt-3 text-stone-600 leading-relaxed">{current.description}</p>
-            <h4 className="mt-6 font-heading font-bold text-stone-900">Key features</h4>
-            <ul className="mt-3 space-y-2">
-              {current.features.map((f) => (
-                <li key={f} className="flex gap-2.5 text-sm text-stone-700">
-                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-ember-500" /> {f}
-                </li>
-              ))}
-            </ul>
-            <ul className="mt-6 flex flex-wrap gap-2">{current.tags.map((t) => <Tag key={t}>{t}</Tag>)}</ul>
-            <a
-              href={current.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-7 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-ember-500 to-ember-600 text-white font-mono font-semibold text-xs"
-            >
-              <Github className="w-4 h-4" /> VIEW SOURCE CODE
-            </a>
-          </div>
-        )}
-      </dialog>
     </section>
   );
 }

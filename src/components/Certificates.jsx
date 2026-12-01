@@ -26,7 +26,7 @@ export default function Certificates() {
               <button
                 onClick={() => open(c)}
                 aria-label={`Open certificate: ${c.title}`}
-                className="shrink-0 w-24 h-20 sm:w-28 sm:h-24 rounded-xl overflow-hidden border border-stone-200 hover:border-ember-500/50 transition-colors"
+                className="depth-pop shrink-0 w-24 h-20 sm:w-28 sm:h-24 rounded-xl overflow-hidden border border-stone-200 hover:border-ember-500/50 transition-colors"
               >
                 <img src={c.image} alt="" loading="lazy" className="w-full h-full object-cover" />
               </button>

@@ -16,7 +16,7 @@ export default function About() {
               {personalInfo.highlights.map((h) => (
                 <div key={h.title} className="glass-card rounded-2xl p-5">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="p-2 rounded-xl bg-ember-500/10 border border-ember-500/25 text-ember-500">
+                    <span className="depth-pop p-2 rounded-xl bg-ember-500/10 border border-ember-500/25 text-ember-500">
                       <Icon name={h.icon} />
                     </span>
                     <span className="text-[10px] font-mono uppercase tracking-widest text-stone-500">{h.badge}</span>

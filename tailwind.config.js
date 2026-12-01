@@ -27,16 +27,11 @@ export default {
       },
       animation: {
         'float-slow': 'floatSlow 7s ease-in-out infinite',
-        marquee: 'marquee 28s linear infinite',
       },
       keyframes: {
         floatSlow: {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-8px)' },
-        },
-        marquee: {
-          from: { transform: 'translateX(0)' },
-          to: { transform: 'translateX(-50%)' },
         },
       },
     },

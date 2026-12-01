@@ -1,17 +1,23 @@
 import React from 'react';
 import { skills, learning } from '../data/portfolio';
 import { Icon, SectionHeading, Tag, sectionClass, wrapClass } from './ui';
+import TechCube from './TechCube';
 
 export default function Skills() {
   return (
     <section id="skills" className={sectionClass}>
       <div className={wrapClass}>
-        <SectionHeading
-          label="Skills"
-          title="What I know &"
-          accent="what I'm learning"
-          intro="Skills are listed at the level I actually hold them. The learning cards are areas I'm developing right now, not ones I have mastered."
-        />
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-12 sm:mb-14">
+          <div className="[&>div]:mb-0">
+            <SectionHeading
+              label="Skills"
+              title="What I know &"
+              accent="what I'm learning"
+              intro="Skills are listed at the level I actually hold them. The learning cards are areas I'm developing right now, not ones I have mastered."
+            />
+          </div>
+          <TechCube />
+        </div>
 
         <div className="grid lg:grid-cols-12 gap-6">
           <div className="lg:col-span-4 flex flex-col gap-6">
@@ -19,7 +25,7 @@ export default function Skills() {
               <div key={s.name} className="glass-card rounded-3xl p-6 sm:p-7 flex-1">
                 <div className="flex items-center justify-between">
                   <h3 className="font-heading text-2xl font-bold text-stone-900">{s.name}</h3>
-                  <span className="px-2.5 py-1 rounded-lg text-[11px] font-mono text-emerald-700 bg-emerald-500/10 border border-emerald-500/25">{s.level}</span>
+                  <span className="depth-pop px-2.5 py-1 rounded-lg text-[11px] font-mono text-emerald-700 bg-emerald-500/10 border border-emerald-500/25">{s.level}</span>
                 </div>
                 <div
                   className="skill-bar mt-6 h-2.5 rounded-full bg-stone-200 overflow-hidden"
@@ -44,7 +50,7 @@ export default function Skills() {
             {learning.map((l) => (
               <article key={l.title} className="glass-card rounded-3xl p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <span className="p-2.5 rounded-xl bg-ember-500/10 border border-ember-500/25 text-ember-500">
+                  <span className="depth-pop p-2.5 rounded-xl bg-ember-500/10 border border-ember-500/25 text-ember-500">
                     <Icon name={l.icon} />
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-amber-600">

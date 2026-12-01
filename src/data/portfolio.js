@@ -21,7 +21,7 @@ export const personalInfo = {
     linkedinHandle: 'sabarish-s-268802340',
     github: 'https://github.com/sabarish1612',
     githubHandle: 'sabarish1612',
-    resumeUrl: 'https://drive.google.com/file/d/1Cps3SVxGquG6ckDrPNdz-8Z7sR9O6Zk6/view?usp=sharing',
+    resumeUrl: 'https://drive.google.com/file/d/14lbpfGKT7vfBWdOkr5Zz4qaBQBgkEf82/view?usp=sharing',
   },
   highlights: [
     { title: 'B.Sc. CS (AI & ML)', desc: 'Madurai Kamaraj University, 2023–2026', icon: 'GraduationCap', badge: 'Degree' },
@@ -96,7 +96,8 @@ export const projects = [
       'SQLite database integration',
       'Display and management of recognized records',
     ],
-    github: 'https://github.com/sabarish1612',
+    projectUrl: 'https://github.com/sabarish1612/anpr-monitor',
+    github: 'https://github.com/sabarish1612/anpr-monitor',
     liveDemo: null,
   },
 ];
@@ -129,11 +130,4 @@ export const certificates = [
     image: './assets/cert-innovatera.jpg',
     alt: "Madurai Kamaraj University workshop certificate on Innovatera's 1.0 and AI & Industry 4.0",
   },
-];
-
-export const process = [
-  { step: '01', title: 'Understand', desc: 'Break the problem down and work out what the user actually needs.', icon: 'Search' },
-  { step: '02', title: 'Learn', desc: 'Pick up the tools and concepts the problem calls for, from docs and practice.', icon: 'BookOpen' },
-  { step: '03', title: 'Build', desc: 'Write clean, working Python code in small steps that can be tested.', icon: 'Code2' },
-  { step: '04', title: 'Improve', desc: 'Test, fix, refine and keep notes so the next project goes better.', icon: 'RefreshCw' },
 ];
