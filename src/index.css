@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+body {
+  background: #0b0806;
+  color: #f5f5f4;
+  font-family: Figtree, system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(255, 107, 0, 0.35); color: #fff; }
+
+/* ---------- Backgrounds ---------- */
+.ambient-bg {
+  background:
+    radial-gradient(40% 35% at 15% 5%, rgba(255, 107, 0, 0.14), transparent 70%),
+    radial-gradient(35% 30% at 95% 35%, rgba(244, 63, 94, 0.08), transparent 70%),
+    radial-gradient(40% 35% at 0% 75%, rgba(251, 191, 36, 0.07), transparent 70%),
+    radial-gradient(45% 40% at 80% 100%, rgba(255, 107, 0, 0.09), transparent 70%);
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 138, 61, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 138, 61, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 40%, black 45%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 45%, transparent 95%);
+}
+
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 70;
+  transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, #ff6b00, #fbbf24);
+}
+
+/* ---------- Glass cards with 3D tilt ---------- */
+.glass-panel {
+  background: rgba(22, 16, 12, 0.7);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.glass-card {
+  background: rgba(28, 20, 14, 0.55);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.5);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card,
+[data-tilt] {
+  position: relative;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+}
+
+[data-tilt] {
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card.is-tilting,
+[data-tilt].is-tilting {
+  transition-property: transform, background, border-color, box-shadow;
+  transition-duration: 0.12s, 0.35s, 0.35s, 0.35s;
+  transition-timing-function: ease-out;
+}
+
+.glass-card::after,
+[data-tilt]::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 200, 150, 0.12), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 40;
+}
+
+.glass-card.is-tilting::after,
+[data-tilt].is-tilting::after { opacity: 1; }
+
+.glass-card:hover {
+  --lift: -6px;
+  background: rgba(40, 26, 16, 0.7);
+  border-color: rgba(255, 138, 61, 0.4);
+  box-shadow: 0 16px 36px -8px rgba(255, 107, 0, 0.22);
+}
+
+.depth-1 { transform: translateZ(30px); }
+.depth-2 { transform: translateZ(60px); }
+.depth-3 { transform: translateZ(90px); }
+
+/* ---------- Text ---------- */
+.text-ember-gradient {
+  background: linear-gradient(120deg, #ffb27a 0%, #ff6b00 45%, #f43f5e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-3d {
+  filter:
+    drop-shadow(0 2px 0 rgba(230, 95, 0, 0.5))
+    drop-shadow(0 4px 0 rgba(120, 40, 0, 0.35))
+    drop-shadow(0 14px 22px rgba(0, 0, 0, 0.55));
+}
+
+/* Hero headline words pop in one after another */
+.word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.5em) rotateX(-40deg);
+  animation: word-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--i) * 110ms + 150ms);
+}
+@keyframes word-in { to { opacity: 1; transform: none; } }
+
+/* ---------- Hero perspective floor ---------- */
+.hero-floor {
+  perspective: 520px;
+  overflow: hidden;
+  mask-image: linear-gradient(to top, black 15%, transparent 85%);
+  -webkit-mask-image: linear-gradient(to top, black 15%, transparent 85%);
+}
+.hero-floor-grid {
+  position: absolute; left: -50%; right: -50%; top: -100%; bottom: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 138, 61, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 138, 61, 0.2) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform-origin: 50% 100%;
+  transform: rotateX(68deg);
+  animation: floor-move 3.5s linear infinite;
+}
+@keyframes floor-move {
+  from { transform: rotateX(68deg) translateY(0); }
+  to { transform: rotateX(68deg) translateY(64px); }
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: perspective(1200px) rotateX(12deg) translateY(40px) scale(0.98);
+  transform-origin: 50% 0%;
+  transition: opacity 0.8s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Progress bar fill ---------- */
+.skill-bar > i {
+  display: block; height: 100%; border-radius: inherit;
+  background: linear-gradient(90deg, #ff6b00, #fbbf24);
+  box-shadow: 0 0 14px rgba(255, 107, 0, 0.6);
+}
+
+/* ---------- Dialogs ---------- */
+dialog::backdrop { background: rgba(5, 3, 2, 0.8); backdrop-filter: blur(6px); }
+dialog[open] { animation: pop 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes pop { from { opacity: 0; transform: scale(0.96) translateY(10px); } }
+
+/* ---------- Misc ---------- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0b0806; }
+::-webkit-scrollbar-thumb { background: #2a1d14; border-radius: 9999px; border: 2px solid #0b0806; }
+::-webkit-scrollbar-thumb:hover { background: #3d2a1c; }
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid #ff8a3d;
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .glass-panel, .glass-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(22, 16, 12, 0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .word { opacity: 1; transform: none; }
+}
