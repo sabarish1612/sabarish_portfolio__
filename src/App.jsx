@@ -7,9 +7,10 @@ import Projects from './components/Projects';
 import Certificates from './components/Certificates';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import { useScrollProgress } from './hooks/useEffects3D';
+import { useClickEffects, useScrollProgress } from './hooks/useEffects3D';
 
 export default function App() {
+  useClickEffects();
   const progressRef = useScrollProgress();
 
   return (

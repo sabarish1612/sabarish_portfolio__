@@ -17,10 +17,10 @@ export default function Skills() {
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-4 flex flex-col gap-6">
+        <h3 className="font-heading text-2xl sm:text-3xl font-bold text-stone-900 mb-6">What I know</h3>
+        <div className="grid sm:grid-cols-2 gap-6">
             {skills.map((s) => (
-              <div key={s.name} className="glass-card rounded-3xl p-6 sm:p-7 flex-1">
+              <div key={s.name} className="glass-card rounded-3xl p-6 sm:p-7">
                 <div className="flex items-center justify-between">
                   <h3 className="font-heading text-2xl font-bold text-stone-900">{s.name}</h3>
                   <span className="depth-pop px-2.5 py-1 rounded-lg text-[11px] font-mono text-emerald-700 bg-emerald-500/10 border border-emerald-500/25">{s.level}</span>
@@ -42,9 +42,10 @@ export default function Skills() {
                 <p className="mt-5 text-sm text-stone-600 leading-relaxed">{s.note}</p>
               </div>
             ))}
-          </div>
+        </div>
 
-          <div className="lg:col-span-8 grid sm:grid-cols-2 gap-6">
+        <h3 className="mt-16 font-heading text-2xl sm:text-3xl font-bold text-stone-900 mb-6">What I&apos;m learning</h3>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {learning.map((l) => (
               <article key={l.title} className="glass-card rounded-3xl p-6">
                 <div className="flex items-center justify-between mb-4">
@@ -62,7 +63,6 @@ export default function Skills() {
                 </ul>
               </article>
             ))}
-          </div>
         </div>
       </div>
     </section>

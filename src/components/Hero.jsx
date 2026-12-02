@@ -94,7 +94,7 @@ export default function Hero() {
             <span className="depth-2 absolute bottom-2 right-2 w-3.5 h-3.5 border-b-2 border-r-2 border-amber-300 rounded-br-lg z-30 pointer-events-none" />
 
 
-            <div className="depth-1 relative rounded-[24px] overflow-hidden bg-stone-100 aspect-[4/5]">
+            <div data-pop className="depth-1 relative rounded-[24px] overflow-hidden bg-stone-100 aspect-[4/5]">
               <img
                 src="./assets/profile.jpg"
                 alt="Portrait of Sabarish S in a black suit and tie"

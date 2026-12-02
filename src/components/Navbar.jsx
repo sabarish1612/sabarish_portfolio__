@@ -60,7 +60,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         <a href="#home" className="group flex items-center gap-3">
           <span className="relative w-9 h-9 rounded-xl p-[1.5px] bg-gradient-to-tr from-ember-500 via-amber-400 to-rose-500 shadow-md shadow-ember-500/30">
-            <img src="./assets/profile.jpg" alt="" width="36" height="36" className="w-full h-full object-cover object-top rounded-[10px]" />
+            <img data-pop src="./assets/profile.jpg" alt="" width="36" height="36" className="w-full h-full object-cover object-top rounded-[10px]" />
           </span>
           <span className="flex flex-col leading-tight">
             <span className="font-heading font-bold tracking-wider text-base sm:text-lg text-stone-900 flex items-center gap-1.5">
