@@ -53,7 +53,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 px-4 sm:px-8 py-3.5 transition-all duration-300 ${
+      className={`fixed top-0 inset-x-0 z-50 px-4 sm:px-8 py-3.5 ${
         scrolled ? 'bg-white/85 backdrop-blur-xl border-b border-ember-500/20 shadow-lg shadow-stone-900/5' : 'bg-transparent'
       }`}
     >
@@ -65,7 +65,7 @@ export default function Navbar() {
           <span className="flex flex-col leading-tight">
             <span className="font-heading font-bold tracking-wider text-base sm:text-lg text-stone-900 flex items-center gap-1.5">
               {personalInfo.name.toUpperCase()}
-              <span className="w-1.5 h-1.5 rounded-full bg-ember-400 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-ember-400" />
             </span>
             <span className="text-[10px] text-ember-600 font-mono tracking-widest uppercase">Python • AI &amp; ML</span>
           </span>
@@ -79,7 +79,7 @@ export default function Navbar() {
                 key={l.id}
                 href={`#${l.id}`}
                 aria-current={isActive ? 'location' : undefined}
-                className={`relative px-3.5 py-1.5 text-xs font-mono rounded-full transition-colors ${
+                className={`relative px-3.5 py-1.5 text-xs font-mono rounded-full ${
                   isActive ? 'text-ember-600 bg-ember-500/10 font-semibold' : 'text-stone-700 hover:text-stone-900 hover:bg-ember-500/5'
                 }`}
               >
@@ -95,16 +95,16 @@ export default function Navbar() {
             href={personalInfo.contact.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono text-stone-700 hover:text-stone-900 glass-panel hover:border-ember-500/40 rounded-full transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono text-stone-700 hover:text-stone-900 glass-panel hover:border-ember-500/40 rounded-full"
           >
             <FileText className="w-3.5 h-3.5 text-ember-500" /> Resume
           </a>
           <a
             href="#contact"
-            className="group inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-semibold text-white rounded-full bg-gradient-to-r from-ember-500 to-ember-600 hover:shadow-ember transition-shadow"
+            className="group inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-semibold text-white rounded-full bg-gradient-to-r from-ember-500 to-ember-600 hover:shadow-ember"
           >
             LET'S TALK
-            <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
 
@@ -126,7 +126,7 @@ export default function Navbar() {
               key={l.id}
               href={`#${l.id}`}
               onClick={() => setOpen(false)}
-              className={`px-4 py-2.5 text-xs font-mono rounded-xl flex justify-between transition-colors ${
+              className={`px-4 py-2.5 text-xs font-mono rounded-xl flex justify-between ${
                 active === l.id ? 'text-ember-600 bg-ember-500/10' : 'text-stone-700 hover:text-ember-600 hover:bg-ember-500/10'
               }`}
             >

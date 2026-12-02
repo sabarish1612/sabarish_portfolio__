@@ -4,7 +4,7 @@
 
 :root { color-scheme: light; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+html { scroll-padding-top: 84px; }
 
 body {
   background: #ffffff;
@@ -37,7 +37,7 @@ main > section:nth-of-type(even) {
   background: linear-gradient(90deg, #ff6b00, #e65f00);
 }
 
-/* ---------- Glass cards with 3D tilt ---------- */
+/* ---------- Glass cards ---------- */
 .glass-panel {
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(16px) saturate(160%);
@@ -46,124 +46,16 @@ main > section:nth-of-type(even) {
   box-shadow: 0 8px 28px -10px rgba(23, 23, 23, 0.12);
 }
 
-/* Solid white (no backdrop blur) so the card can keep real 3D depth for its children */
 .glass-card {
+  position: relative;
   background: #ffffff;
-  transform-style: preserve-3d;
   border: 1px solid #ececec;
   box-shadow: 0 6px 20px -8px rgba(23, 23, 23, 0.12);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
-.glass-card,
-[data-tilt] {
-  position: relative;
-  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
-}
-
-[data-tilt] {
-  transform-style: preserve-3d;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.glass-card.is-tilting,
-[data-tilt].is-tilting {
-  transition-property: transform, background, border-color, box-shadow;
-  transition-duration: 0.12s, 0.35s, 0.35s, 0.35s;
-  transition-timing-function: ease-out;
-}
-
-.glass-card::after,
-[data-tilt]::after {
-  content: '';
-  position: absolute; inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 107, 0, 0.08), transparent 45%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  z-index: 40;
-}
-
-.glass-card.is-tilting::after,
-[data-tilt].is-tilting::after { opacity: 1; }
 
 .glass-card:hover {
-  --lift: -6px;
   background: #fffaf6;
   border-color: rgba(255, 107, 0, 0.45);
-  box-shadow: 0 18px 36px -12px rgba(255, 107, 0, 0.28);
-}
-
-.depth-1 { transform: translateZ(30px); }
-.depth-2 { transform: translateZ(60px); }
-.depth-3 { transform: translateZ(90px); }
-
-/* Icons and badges float forward off the card while it tilts */
-.depth-pop {
-  transform: translateZ(0);
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
-}
-.glass-card:hover .depth-pop,
-[data-tilt]:hover .depth-pop {
-  transform: translateZ(36px) scale(1.06);
-  box-shadow: 0 14px 22px -10px rgba(255, 107, 0, 0.45);
-}
-
-/* ---------- 3D tech cube (Skills) ---------- */
-.cube-scene {
-  --size: 150px;
-  --half: 75px;
-  width: var(--size);
-  height: var(--size);
-  margin: 10px auto 30px;
-  perspective: 800px;
-  position: relative;
-  flex-shrink: 0;
-}
-.cube {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  transform-style: preserve-3d;
-  animation: cube-spin 18s linear infinite;
-}
-.cube-scene:hover .cube { animation-play-state: paused; }
-.cube-face {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border-radius: 18px;
-  background: linear-gradient(145deg, #ffffff 0%, #fff3ea 100%);
-  border: 1.5px solid rgba(255, 107, 0, 0.45);
-  box-shadow: inset 0 0 24px rgba(255, 107, 0, 0.12);
-  backface-visibility: hidden;
-}
-.cube-shadow {
-  position: absolute;
-  left: 15%; right: 15%; bottom: -34px;
-  height: 18px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(255, 107, 0, 0.28), transparent 70%);
-  animation: cube-shadow 18s linear infinite;
-}
-@keyframes cube-spin {
-  0%   { transform: rotateX(-18deg) rotateY(0deg); }
-  25%  { transform: rotateX(-18deg) rotateY(-90deg); }
-  45%  { transform: rotateX(-18deg) rotateY(-180deg); }
-  60%  { transform: rotateX(-108deg) rotateY(-180deg); }
-  75%  { transform: rotateX(72deg) rotateY(-180deg); }
-  100% { transform: rotateX(-18deg) rotateY(-360deg); }
-}
-@keyframes cube-shadow {
-  0%, 100% { transform: scaleX(1); opacity: 1; }
-  50% { transform: scaleX(0.8); opacity: 0.7; }
-}
-@media (min-width: 1024px) {
-  .cube-scene { --size: 170px; --half: 85px; margin: 0 40px 0 0; }
 }
 
 /* ---------- Text ---------- */
@@ -180,24 +72,8 @@ main > section:nth-of-type(even) {
     drop-shadow(0 10px 18px rgba(23, 23, 23, 0.10));
 }
 
-/* Hero headline words pop in one after another */
-.word {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(0.5em) rotateX(-40deg);
-  animation: word-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation-delay: calc(var(--i) * 110ms + 150ms);
-}
-@keyframes word-in { to { opacity: 1; transform: none; } }
-
-/* ---------- Scroll reveal ---------- */
-.reveal {
-  opacity: 0;
-  transform: perspective(1200px) rotateX(12deg) translateY(40px) scale(0.98);
-  transform-origin: 50% 0%;
-  transition: opacity 0.8s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.reveal.is-visible { opacity: 1; transform: none; }
+/* Hero headline words */
+.word { display: inline-block; }
 
 /* ---------- Progress bar fill ---------- */
 .skill-bar > i {
@@ -208,8 +84,6 @@ main > section:nth-of-type(even) {
 
 /* ---------- Dialogs ---------- */
 dialog::backdrop { background: rgba(23, 23, 23, 0.55); backdrop-filter: blur(6px); }
-dialog[open] { animation: pop 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
-@keyframes pop { from { opacity: 0; transform: scale(0.96) translateY(10px); } }
 
 /* ---------- Misc ---------- */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -230,12 +104,8 @@ a:focus-visible, button:focus-visible {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  .word { opacity: 1; transform: none; }
+/* No animations or transitions anywhere on the site */
+*, ::before, ::after {
+  animation: none !important;
+  transition: none !important;
 }

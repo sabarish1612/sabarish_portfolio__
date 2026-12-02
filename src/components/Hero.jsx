@@ -1,37 +1,11 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { ArrowRight, FileText, Github, Linkedin, Mail } from 'lucide-react';
 import { personalInfo } from '../data/portfolio';
 
-const SOCIAL = 'p-2.5 rounded-xl glass-panel text-stone-700 hover:text-ember-600 hover:border-ember-500/40 transition-all hover:-translate-y-0.5';
-
-/** Scroll-linked 3D: the element rotates back and sinks as the hero scrolls out. */
-function useScrollTilt() {
-  const ref = useRef(null);
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    let frame = 0;
-    const update = () => {
-      const el = ref.current;
-      if (!el) return;
-      const p = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
-      el.style.transform = `perspective(1200px) rotateX(${(p * 22).toFixed(2)}deg) rotateY(${(-p * 10).toFixed(2)}deg) translateY(${(p * 70).toFixed(1)}px) scale(${(1 - p * 0.1).toFixed(3)})`;    };
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', onScroll);
-    };
-  }, []);
-  return ref;
-}
+const SOCIAL = 'p-2.5 rounded-xl glass-panel text-stone-700 hover:text-ember-600 hover:border-ember-500/40';
 
 export default function Hero() {
   const { contact } = personalInfo;
-  const scrollTiltRef = useScrollTilt();
   let i = 0;
 
   return (
@@ -42,7 +16,6 @@ export default function Hero() {
         <div className="lg:col-span-7 flex flex-col items-start gap-6 sm:gap-7">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-ember-500/30">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
             </span>
             <span className="text-[11px] font-mono font-semibold tracking-widest text-ember-600 uppercase">
@@ -53,7 +26,7 @@ export default function Hero() {
           <h1
             className="text-3d font-heading text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight text-stone-900 leading-[1.05]"
             aria-label={personalInfo.headline.join(' ')}
-            style={{ perspective: '600px' }}
+           
           >
             {personalInfo.headline.map((line, li) => (
               <span key={line} className="block" aria-hidden="true">
@@ -78,16 +51,16 @@ export default function Hero() {
           <div className="flex flex-wrap gap-4 pt-1 w-full sm:w-auto">
             <a
               href="#projects"
-              className="group flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-ember-500 to-ember-600 text-white font-mono font-semibold text-xs sm:text-sm shadow-lg shadow-ember-500/25 hover:shadow-ember hover:-translate-y-0.5 transition-all"
+              className="group flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-ember-500 to-ember-600 text-white font-mono font-semibold text-xs sm:text-sm shadow-lg shadow-ember-500/25 hover:shadow-ember"
             >
               EXPLORE MY PROJECTS
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4" />
             </a>
             <a
               href={contact.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl glass-panel text-stone-800 hover:text-stone-900 font-mono text-xs sm:text-sm hover:border-ember-500/40 hover:-translate-y-0.5 transition-all"
+              className="group flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl glass-panel text-stone-800 hover:text-stone-900 font-mono text-xs sm:text-sm hover:border-ember-500/40"
             >
               VIEW RESUME
               <FileText className="w-4 h-4 text-ember-500" />
@@ -102,17 +75,17 @@ export default function Hero() {
               <a href={`mailto:${contact.email}`} aria-label="Send email" className={SOCIAL}><Mail className="w-4 h-4" /></a>
             </div>
             <span className="ml-auto hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-stone-600">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> {personalInfo.location}
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> {personalInfo.location}
             </span>
           </div>
         </div>
 
-        {/* Portrait: tilts back in 3D as you scroll away from the hero */}
-        <div ref={scrollTiltRef} className="lg:col-span-5 flex justify-center will-change-transform">
+        {/* Portrait */}
+        <div className="lg:col-span-5 flex justify-center">
 
-          <div data-tilt data-tilt-max="16" className="relative w-full max-w-[310px] sm:max-w-[360px] p-3 rounded-[32px] bg-white border border-stone-200 shadow-2xl group">
+          <div  className="relative w-full max-w-[310px] sm:max-w-[360px] p-3 rounded-[32px] bg-white border border-stone-200 shadow-2xl group">
             <div
-              className="absolute -inset-1 rounded-[34px] blur-xl opacity-60 group-hover:opacity-90 transition-opacity bg-gradient-to-r from-ember-500/40 via-amber-400/20 to-rose-500/30 pointer-events-none"
+              className="absolute -inset-1 rounded-[34px] blur-xl opacity-60 group-hover:opacity-90 bg-gradient-to-r from-ember-500/40 via-amber-400/20 to-rose-500/30 pointer-events-none"
               style={{ transform: 'translateZ(-40px)' }}
             />
             <span className="depth-2 absolute top-2 left-2 w-3.5 h-3.5 border-t-2 border-l-2 border-ember-400 rounded-tl-lg z-30 pointer-events-none" />

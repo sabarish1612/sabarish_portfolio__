@@ -1,7 +1,6 @@
 import React from 'react';
 import { skills, learning } from '../data/portfolio';
 import { Icon, SectionHeading, Tag, sectionClass, wrapClass } from './ui';
-import TechCube from './TechCube';
 
 export default function Skills() {
   return (
@@ -16,7 +15,6 @@ export default function Skills() {
               intro="Skills are listed at the level I actually hold them. The learning cards are areas I'm developing right now, not ones I have mastered."
             />
           </div>
-          <TechCube />
         </div>
 
         <div className="grid lg:grid-cols-12 gap-6">
@@ -54,7 +52,7 @@ export default function Skills() {
                     <Icon name={l.icon} />
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-amber-600">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse" /> Currently learning
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-300" /> Currently learning
                   </span>
                 </div>
                 <h3 className="font-heading text-xl font-bold text-stone-900">{l.title}</h3>

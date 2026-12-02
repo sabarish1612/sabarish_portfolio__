@@ -7,11 +7,9 @@ import Projects from './components/Projects';
 import Certificates from './components/Certificates';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import { useCardTilt, useScrollReveal, useScrollProgress } from './hooks/useEffects3D';
+import { useScrollProgress } from './hooks/useEffects3D';
 
 export default function App() {
-  useCardTilt();
-  useScrollReveal();
   const progressRef = useScrollProgress();
 
   return (

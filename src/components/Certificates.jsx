@@ -26,7 +26,7 @@ export default function Certificates() {
               <button
                 onClick={() => open(c)}
                 aria-label={`Open certificate: ${c.title}`}
-                className="depth-pop shrink-0 w-24 h-20 sm:w-28 sm:h-24 rounded-xl overflow-hidden border border-stone-200 hover:border-ember-500/50 transition-colors"
+                className="depth-pop shrink-0 w-24 h-20 sm:w-28 sm:h-24 rounded-xl overflow-hidden border border-stone-200 hover:border-ember-500/50"
               >
                 <img src={c.image} alt="" loading="lazy" className="w-full h-full object-cover" />
               </button>
@@ -82,7 +82,7 @@ export default function Certificates() {
                 src={current.image}
                 alt={current.alt}
                 onClick={() => setZoom((z) => !z)}
-                className={`block mx-auto cursor-zoom-in transition-[width] ${zoom ? 'w-[180%] max-w-none cursor-zoom-out' : 'w-full max-h-[75vh] object-contain'}`}
+                className={`block mx-auto cursor-zoom-in ${zoom ? 'w-[180%] max-w-none cursor-zoom-out' : 'w-full max-h-[75vh] object-contain'}`}
               />
             </div>
           </div>

@@ -3,11 +3,10 @@ import { Github, ArrowUpRight, CheckCircle2, ExternalLink } from 'lucide-react';
 import { projects } from '../data/portfolio';
 import { SectionHeading, Tag, sectionClass, wrapClass } from './ui';
 
-/** Small animated diagram of the project's pipeline steps. */
+/** Small diagram of the project's pipeline steps. */
 function Pipeline({ steps }) {
   return (
     <div className="relative h-full min-h-[220px] flex items-center justify-center p-6 overflow-hidden bg-gradient-to-br from-[#fff7f0] to-white border-b lg:border-b-0 lg:border-r border-stone-100">
-      <div className="absolute inset-x-0 h-16 bg-gradient-to-b from-transparent via-ember-500/15 to-transparent animate-[scan_3.5s_ease-in-out_infinite]" aria-hidden="true" />
       <ol className="relative flex flex-col sm:flex-row items-center gap-3 sm:gap-2">
         {steps.map((s, i) => (
           <li key={s} className="flex flex-col sm:flex-row items-center gap-3 sm:gap-2">
@@ -26,13 +25,12 @@ function Pipeline({ steps }) {
 export default function Projects() {
   return (
     <section id="projects" className={sectionClass}>
-      <style>{'@keyframes scan{0%,100%{transform:translateY(-120%)}50%{transform:translateY(220%)}}'}</style>
       <div className={wrapClass}>
         <SectionHeading label="Projects" title="Featured" accent="work" />
 
         <div className="flex flex-col gap-8">
           {projects.map((p) => (
-            <article key={p.id} data-tilt data-tilt-max="4" className="glass-panel rounded-3xl overflow-hidden grid lg:grid-cols-2">
+            <article key={p.id} className="glass-panel rounded-3xl overflow-hidden grid lg:grid-cols-2">
               <Pipeline steps={p.pipeline} />
               <div className="p-6 sm:p-8 flex flex-col">
                 <span className="text-[11px] font-mono uppercase tracking-widest text-ember-600">{p.category}</span>
@@ -54,16 +52,16 @@ export default function Projects() {
                     href={p.projectUrl || p.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-ember-500 to-ember-600 text-white font-mono font-semibold text-xs hover:shadow-ember transition-shadow"
+                    className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-ember-500 to-ember-600 text-white font-mono font-semibold text-xs hover:shadow-ember"
                   >
                     VIEW PROJECT
-                    <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    <ArrowUpRight className="w-4 h-4" />
                   </a>
                   <a
                     href={p.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl glass-panel text-stone-800 hover:text-stone-900 hover:border-ember-500/40 font-mono text-xs transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl glass-panel text-stone-800 hover:text-stone-900 hover:border-ember-500/40 font-mono text-xs"
                   >
                     <Github className="w-4 h-4 text-ember-500" /> SOURCE CODE
                   </a>

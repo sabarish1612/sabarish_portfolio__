@@ -48,7 +48,7 @@ export default function Contact() {
             })}
           </address>
 
-          <div data-tilt className="lg:col-span-4 rounded-3xl p-7 bg-gradient-to-br from-ember-500 to-ember-600 text-white flex flex-col justify-between shadow-ember">
+          <div className="lg:col-span-4 rounded-3xl p-7 bg-gradient-to-br from-ember-500 to-ember-600 text-white flex flex-col justify-between shadow-ember">
             <div>
               <h3 className="font-heading text-2xl font-extrabold">Hiring for an entry-level role?</h3>
               <p className="mt-3 text-white/90 text-sm leading-relaxed">
